@@ -1,0 +1,10 @@
+{
+  "users": {
+    "nrschlies": {
+      "salt": "Ub2bj+AAk7PvKL5Mvy4IMw==",
+      "iv": "TDtIYV15zlbRgCa/",
+      "ct": "alStoHKPr7GoKXjXKPLsGtoxD81cejxk0HK5cC9kQxgGeK+1/Nm3xkUKROAZMYhhFKz5ST9xrkYtXXlhYf9vIx8M9NSirgxr9FoYQ21ilbiESAGAoNipcz+suKFI/9mXSzOamY1qrbhlNles1g==",
+      "iterations": 1000000
+    }
+  }
+}

@@ -1,16 +1,26 @@
-# React + Vite
+# nrschlies.github.io
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal site: bio, paper reviews, and (eventually) projects and simulations.
+React + Vite, deployed to GitHub Pages by `.github/workflows/github-pages.yml` on push to `main`.
 
-Currently, two official plugins are available:
+```
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Paper metadata lives in `src/data/readingList.json`; review bodies are in
+`public/review-content/review{id}.json` and are typeset with MathJax at runtime.
 
-## React Compiler
+## Author accounts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The in-browser editor has no sign-up. Accounts are registered locally:
 
-## Expanding the ESLint configuration
+```
+npm run users -- add <username>     # prompts for a GitHub token and password
+npm run users -- remove <username>
+npm run users -- list
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Each account stores that author's fine-grained GitHub token (access to this repo
+only, Contents: read and write) encrypted under their password in
+`src/author/users.json`. Commit and push that file to apply changes.

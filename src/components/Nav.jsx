@@ -1,15 +1,13 @@
-function Nav({ onSelect, activeSection }) {
-  const links = ['overview', 'reading', 'projects', 'simulations'];
-
+function Nav({ sections, onSelect, activeSection }) {
   return (
     <nav>
-      {links.map((link) => (
-        <button 
-          key={link}
-          onClick={() => onSelect(link)}
-          className={activeSection === link ? 'active' : ''}
+      {sections.map((name) => (
+        <button
+          key={name}
+          onClick={() => onSelect(name)}
+          className={activeSection === name ? 'active' : ''}
         >
-          {link.charAt(0).toUpperCase() + link.slice(1)}
+          {name.charAt(0).toUpperCase() + name.slice(1)}
         </button>
       ))}
     </nav>

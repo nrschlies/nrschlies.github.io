@@ -1,50 +1,37 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { sanitizeHtml } from '../author/markdown';
+import { typeset } from '../author/typeset';
 
 /**
- * Loads a ported article review from /public/review-content/review{id}.json
- * and renders it, then asks MathJax to typeset the LaTeX once it's ready.
+ * Loads a review from /public/review-content/review{id}.json, sanitizes it,
+ * renders it, then typesets the LaTeX.
  *
  * Content is fetched (not embedded) so author LaTeX with backslashes never has
  * to survive JS string escaping — the JSON file is the single source of truth.
+ * `onLoad` reports whether the review has editor source (a `markdown` field).
  */
-export default function ReviewArticle({ id }) {
+export default function ReviewArticle({ id, onLoad }) {
   const ref = useRef(null);
-  const [html, setHtml] = useState(null);
+  const [loaded, setLoaded] = useState({ id: null, html: null });
+  const html = loaded.id === id ? loaded.html : null;
 
-  // Fetch the review HTML whenever the selected article changes.
   useEffect(() => {
     let cancelled = false;
-    setHtml(null);
-    fetch(`${import.meta.env.BASE_URL}review-content/review${id}.json`)
+    fetch(`${import.meta.env.BASE_URL}review-content/review${id}.json`, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((d) => { if (!cancelled) setHtml(d.html); })
+      .then((d) => {
+        if (cancelled) return;
+        setLoaded({ id, html: sanitizeHtml(d.html ?? '') });
+        onLoad?.({ editable: typeof d.markdown === 'string' });
+      })
       .catch(() => {
-        if (!cancelled) setHtml('<p><em>Review content is being ported. Check back soon.</em></p>');
+        if (!cancelled) setLoaded({ id, html: '<p><em>Review content is being ported. Check back soon.</em></p>' });
       });
     return () => { cancelled = true; };
-  }, [id]);
+  }, [id, onLoad]);
 
-  // Typeset math after the HTML is in the DOM. MathJax loads async, so wait on
-  // its startup promise (polling until the script defines it) before typesetting.
   useEffect(() => {
-    if (html == null || !ref.current) return;
-    const el = ref.current;
-    const typeset = () => {
-      if (window.MathJax?.typesetPromise) {
-        window.MathJax.typesetPromise([el]).catch(() => {});
-      }
-    };
-    if (window.MathJax?.startup?.promise) {
-      window.MathJax.startup.promise.then(typeset);
-      return;
-    }
-    const timer = setInterval(() => {
-      if (window.MathJax?.startup?.promise) {
-        clearInterval(timer);
-        window.MathJax.startup.promise.then(typeset);
-      }
-    }, 120);
-    return () => clearInterval(timer);
+    if (html != null && ref.current) typeset(ref.current);
   }, [html]);
 
   if (html == null) {

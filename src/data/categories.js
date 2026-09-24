@@ -1,20 +1,18 @@
-// Folder categories for the Reading section. The CSS classes (defined in
-// App.css) carry the actual accent colors via CSS custom properties, so the
-// palette lives in one place and both the list folders and the detail page
-// stay in sync.
+// Reading categories. Colors live in App.css (.cat-ml / .cat-sp) so the deck
+// cards, paper list and review page all pick them up from one place.
 
 export const CATEGORY_ORDER = ['Machine Learning', 'Signal Processing'];
 
 export const CATEGORY_META = {
   'Machine Learning': {
     className: 'cat-ml',
-    accent: '#a78bfa', // violet
-    blurb: 'Neural networks and the deep-learning lineage.',
+    short: 'ML',
+    blurb: "Rosenblatt's perceptron through the Transformer.",
   },
   'Signal Processing': {
     className: 'cat-sp',
-    accent: '#22d3ee', // cyan
-    blurb: 'Filtering, estimation, and speech/sequence modeling.',
+    short: 'SP',
+    blurb: 'Kalman filtering, n-gram smoothing, bidirectional RNNs.',
   },
 };
 
