@@ -3,7 +3,7 @@ function Header() {
     <header>
       <h1>Noah Schliesman</h1>
       <p>MSEE, San Diego State University</p>
-      <p>Graph signal processing, graph learning, dynamical systems, machine learning.</p>
+      <p>Directed graph learning from multimodal data. Graph signal processing.</p>
     </header>
   );
 }

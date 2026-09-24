@@ -14,9 +14,19 @@ function Overview() {
           className="text-link"
         >
           San Diego State University
-        </a>{' '}
-        where I conduct research under the advisement of Professor Ashrafi.{' '}
-        My work focuses on graph signal processing for dynamic systems, with a particular interest in Graph Learning.
+        </a>
+        , advised by Professor Ashrafi.
+      </p>
+      <p>
+        My research is on learning directed graphs from multimodal data. When a
+        system is watched by sensors that measure different things, at different
+        rates and with different noise, I want to recover which signals drive which
+        others, how strongly, and after what delay. Most graph learning methods
+        assume a single modality and symmetric connections. I work on what changes
+        when neither assumption holds, and on telling real directed influence apart
+        from artifacts of mismatched sensors.
+      </p>
+      <p>
         I received my BA/BS in Electrical Engineering from the{' '}
         <a
           href="https://www.sandiego.edu/engineering/undergraduate/electrical-engineering/"

@@ -4,13 +4,14 @@ import react from '@vitejs/plugin-react'
 // GitHub Pages can't set response headers, so the policy ships as a <meta> tag.
 // Build only: the dev server relies on inline scripts for hot reload.
 // 'unsafe-inline' styles are needed by MathJax's CHTML output.
+const MATHJAX = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/'
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' https://cdn.jsdelivr.net",
+  `script-src 'self' ${MATHJAX}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net",
+  `font-src 'self' https://fonts.gstatic.com ${MATHJAX}`,
   "img-src 'self' data:",
-  "connect-src 'self' https://api.github.com https://cdn.jsdelivr.net",
+  `connect-src 'self' https://api.github.com ${MATHJAX}`,
   "object-src 'none'",
   "frame-src 'none'",
   "base-uri 'self'",

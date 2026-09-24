@@ -106,6 +106,7 @@ async function add(username) {
     generated = true;
   } else {
     if (password.length < MIN_PASSWORD) die(`password must be at least ${MIN_PASSWORD} characters`);
+    if (new Set(password).size < 10) die('password is too repetitive; press Enter at the prompt to generate one');
     if ((await secret('Repeat password: ')) !== password) die("passwords don't match");
   }
 

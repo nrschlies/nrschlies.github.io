@@ -1,4 +1,4 @@
-// Author accounts are registered offline with `npm run add-user` and shipped in
+// Author accounts are registered offline with `npm run users -- add` and shipped in
 // users.json. Each entry holds that author's GitHub token encrypted under their
 // password (PBKDF2-SHA256 → AES-256-GCM). The file is public, so its safety
 // rests on the passwords being long and random — the script enforces that.
@@ -23,7 +23,9 @@ async function deriveKey(password, salt, iterations) {
 // Returns the author's GitHub token, or throws one generic error so the form
 // doesn't reveal whether the username exists.
 export async function unlockAuthor(username, password) {
-  const user = registry.users?.[username.trim().toLowerCase()];
+  const name = username.trim().toLowerCase();
+  // Own keys only, so names like "constructor" can't hit Object.prototype.
+  const user = Object.hasOwn(registry.users ?? {}, name) ? registry.users[name] : null;
   // Unknown users still pay for a key derivation, so timing doesn't tell either.
   const salt = user ? unb64(user.salt) : crypto.getRandomValues(new Uint8Array(16));
   const key = await deriveKey(password, salt, user?.iterations ?? 1_000_000);
