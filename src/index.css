@@ -1,17 +1,20 @@
 :root {
-  --bg: #121314;
-  --panel: #1b1c1e;
-  --panel-edge: #2e3033;
-  --ink: #e9e6df;
-  --ink-muted: #a3a09a;
-  --ink-faint: #6f6d69;
+  --bg: #0d1216;
+  --panel: #141b21;
+  --panel-edge: #26323b;
+  --raised: #1a232b;
+  --button: #26343f;
+  --button-hover: #30414e;
+  --button-shadow: #080c0f;
+  --ink: #e6eff5;
+  --ink-muted: #a3b3be;
+  --ink-faint: #70818d;
 
-  /* Balatro's chips / mult / money */
-  --red: #fe5f55;
-  --red-dark: #a8322b;
-  --blue: #009dff;
-  --blue-dark: #00659f;
-  --gold: #fda200;
+  /* Ice blue leads. Rose marks the contrast in charts and errors. */
+  --ice: #9fdcf7;
+  --ice-dark: #4b8fae;
+  --ice-ink: #0b2230;
+  --rose: #e2809f;
 
   --font-display: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
   --font-body: 'Source Serif 4', Georgia, serif;

@@ -18,13 +18,10 @@ function Overview() {
         , advised by Professor Ashrafi.
       </p>
       <p>
-        My research is on learning directed graphs from multimodal data. When a
-        system is watched by sensors that measure different things, at different
-        rates and with different noise, I want to recover which signals drive which
-        others, how strongly, and after what delay. Most graph learning methods
-        assume a single modality and symmetric connections. I work on what changes
-        when neither assumption holds, and on telling real directed influence apart
-        from artifacts of mismatched sensors.
+        My research is on causal graph learning. I estimate which signals drive
+        others and the fractional delays between them. I focus on dynamic graphs and
+        nonstationary noise, which are common in real sensor data. Applications
+        include neuroscience, energy, radar and finance.
       </p>
       <p>
         I received my BA/BS in Electrical Engineering from the{' '}

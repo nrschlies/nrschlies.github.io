@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 // Stacked sine "terrain" drawn back to front. Each row occludes the rows behind
-// it, and the front rows get a red/blue channel split like Balatro's CRT shader.
+// it, and the front rows get an ice/deep-blue channel split like Balatro's CRT shader.
 const ROWS = 40;
 const ROW_GAP = 10;
 const SPLIT = 2.5;
@@ -10,8 +10,8 @@ const WAVES = [
   { freq: 0.012, amp: 15, speed: 0.07 },
   { freq: 0.025, amp: 5, speed: 0.15 },
 ];
-const BG = '#121314';
-const LINE = '#e9e6df';
+const BG = '#0d1216';
+const LINE = '#e6eff5';
 
 function SignalWave() {
   const canvasRef = useRef(null);
@@ -64,9 +64,9 @@ function SignalWave() {
         if (depth > 0.6) {
           ctx.lineWidth = 2 + 1.5 * depth;
           ctx.globalAlpha = 0.6 * depth;
-          ctx.strokeStyle = '#fe5f55';
+          ctx.strokeStyle = '#2f6fb0';
           strokeRow(points, -SPLIT);
-          ctx.strokeStyle = '#009dff';
+          ctx.strokeStyle = '#9fdcf7';
           strokeRow(points, SPLIT);
         }
 

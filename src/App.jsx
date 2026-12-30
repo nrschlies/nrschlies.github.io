@@ -4,13 +4,15 @@ import Nav from './components/Nav';
 import Overview from './sections/Overview';
 import Reading from './sections/Reading';
 import Projects from './sections/Projects';
-import Simulations from './sections/Simulations';
+import Research from './sections/Research';
 import SignIn from './sections/SignIn';
 import Write from './sections/Write';
 import SignalWave from './components/SignalWave';
 import './App.css';
 
-const PUBLIC_SECTIONS = ['overview', 'reading', 'projects', 'simulations'];
+const PUBLIC_SECTIONS = ['overview', 'research', 'projects'];
+// The reading notes stay available to the signed-in author, who edits them there.
+const AUTHOR_SECTIONS = ['reading', 'write'];
 const IDLE_LIMIT_MS = 30 * 60 * 1000;
 
 function App() {
@@ -22,7 +24,7 @@ function App() {
   const signOut = useCallback(() => {
     setSession(null);
     setEditingId(null);
-    setSection((s) => (s === 'write' ? 'overview' : s));
+    setSection((s) => (AUTHOR_SECTIONS.includes(s) ? 'overview' : s));
   }, []);
 
   // Sign out after 30 minutes without input.
@@ -41,7 +43,7 @@ function App() {
     };
   }, [session, signOut]);
 
-  const sections = session ? [...PUBLIC_SECTIONS, 'write'] : PUBLIC_SECTIONS;
+  const sections = session ? [...PUBLIC_SECTIONS, ...AUTHOR_SECTIONS] : PUBLIC_SECTIONS;
 
   const select = (name) => {
     if (name === 'write') setEditingId(null);
@@ -50,14 +52,14 @@ function App() {
 
   let content;
   if (section === 'overview') content = <Overview />;
-  else if (section === 'reading') {
+  else if (section === 'research') content = <Research />;
+  else if (section === 'reading' && session) {
     content = (
       <Reading
-        onEdit={session ? (id) => { setEditingId(id); setSection('write'); } : null}
+        onEdit={(id) => { setEditingId(id); setSection('write'); }}
       />
     );
   } else if (section === 'projects') content = <Projects />;
-  else if (section === 'simulations') content = <Simulations />;
   else if (section === 'signin') {
     content = <SignIn onSignIn={(s) => { setSession(s); setSection('write'); }} />;
   } else if (section === 'write' && session) {
